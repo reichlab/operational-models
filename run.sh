@@ -64,10 +64,14 @@ slack_message "${MODEL_NAME}: python OK; collecting PDF and CSV/PARQUET files"
 # OUT_FILE is only uploaded on failure, so surface any locations idmodels dropped (RunConfig.drop_incomplete_locations)
 # here; otherwise the submission is silently missing them. the pattern must match the `warnings.warn` text in idmodels'
 # `IDModel._drop_incomplete_locations` (idmodels/model.py). it keeps the "main.py:NN:" prefix that Python adds, since
-# some models (e.g., flu_ar2) call model.run() more than once, and the line number tells which run dropped locations
-DROPPED_LOCATIONS=$(grep -o "[^ /]*: UserWarning: Dropping [0-9]* location.*" ${OUT_FILE})
+# some models (e.g., flu_ar2) call model.run() more than once, and the line number tells which run dropped locations.
+# multiple warnings are joined with "; " because slack.sh doesn't support multi-line messages. we also post when nothing
+# was dropped, so a missing message can't be mistaken for "no locations dropped"
+DROPPED_LOCATIONS=$(grep -o "[^ /]*: UserWarning: Dropping [0-9]* location.*" ${OUT_FILE} | awk 'NR>1{printf "; "}{printf "%s", $0}')
 if [ -n "${DROPPED_LOCATIONS}" ]; then
-  slack_message "${MODEL_NAME}: WARNING: idmodels dropped locations:"$'\n'"${DROPPED_LOCATIONS}"
+  slack_message "${MODEL_NAME}: WARNING: idmodels dropped locations: ${DROPPED_LOCATIONS}"
+else
+  slack_message "${MODEL_NAME}: no locations dropped"
 fi
 
 MODEL_OUTPUT_FILES=($(find "${APP_DIR}/output/model-output/${MODEL_NAME}" -type f \( -name "*.csv" -o -name "*.parquet" \) )) # creates an array from find output
