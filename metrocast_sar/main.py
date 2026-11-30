@@ -9,7 +9,6 @@ from idmodels.config import (
     PoolingStrategy,
     PowerTransform,
     RunConfig,
-    SampleIdScheme,
     SARIXFourierModelConfig,
     SourceType,
 )
@@ -105,10 +104,9 @@ def main(today_date: str | None = None, short_run: bool = False):
         # samples only: the hub doesn't take quantiles
         q_levels = [],
         q_labels = [],
-        # the hub requires exactly 100 samples per location. Draws are numbered 1-100 here, and
-        # 0_sar_format_metrocast.R prefixes them with each hub location name to make them unique across locations
+        # the hub requires exactly 100 samples per location. idmodels labels them "{agg_level}{location}-{n}"
+        # (e.g. "state08-1"), and 0_sar_format_metrocast.R relabels them with each hub location name (e.g. "denver1")
         num_sample_forecasts = 100,
-        sample_id_scheme = SampleIdScheme.DRAW_NUMBER,
         # skip locations without data for the latest week (e.g. a state reporting late), which SARIX can't fit
         drop_incomplete_locations = True
     )

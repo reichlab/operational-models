@@ -50,9 +50,9 @@ model_outputs <- model_outputs |>
   dplyr::mutate(
     target = "Flu ED visits pct",
     value = value * 100, # prop -> pct
-    # sample ids must be unique across locations: idmodels numbers each location's draws 1-100, so prefix them
-    # with the location name (e.g. "denver1"), which never ends in a digit
-    output_type_id = paste0(location, as.integer(output_type_id)),
+    # idmodels labels samples "{agg_level}{location}-{n}" (e.g. "state08-1") with n in 1-100. Relabel them with the
+    # hub location name instead (e.g. "denver1", which never ends in a digit), keeping them unique across locations
+    output_type_id = paste0(location, as.integer(sub(".*-", "", output_type_id))),
     # parquet keeps column types, so match the hub schema's date columns
     reference_date = as.Date(reference_date),
     target_end_date = as.Date(target_end_date)
