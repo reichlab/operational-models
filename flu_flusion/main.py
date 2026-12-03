@@ -68,6 +68,8 @@ def main(today_date: str | None = None, short_run: bool = False):
         fit_locations_separately=False,
         power_transform=PowerTransform.FOURTH_ROOT)
 
+    # both models share this run_config, so drop_incomplete_locations drops a location from both (GBQR could predict
+    # from a NaN feature row, but simple_ensemble would then silently use GBQR alone for that location)
     run_config = RunConfig(
         disease=Disease.FLU,
         ref_date=reference_date,
@@ -77,7 +79,9 @@ def main(today_date: str | None = None, short_run: bool = False):
         states=_STATES,
         hsas=[],
         q_levels=_Q_LEVELS,
-        q_labels=_Q_LABELS)
+        q_labels=_Q_LABELS,
+        drop_incomplete_locations=True,
+        max_data_lag_weeks=1)
 
     if short_run:
         run_config.q_levels = [0.025, 0.1, 0.25, 0.5, 0.75, 0.9, 0.975]
