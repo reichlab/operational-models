@@ -1,3 +1,4 @@
+import dataclasses
 import datetime
 import subprocess
 from pathlib import Path
@@ -80,9 +81,7 @@ def main(today_date: str | None = None, short_run: bool = False):
         states=_STATES,
         hsas=[],
         q_levels=_Q_LEVELS,
-        q_labels=_Q_LABELS,
-        drop_incomplete_locations=True,
-        max_data_lag_weeks=1)
+        q_labels=_Q_LABELS)
 
     if short_run:
         run_config.q_levels = [0.025, 0.1, 0.25, 0.5, 0.75, 0.9, 0.975]
@@ -94,8 +93,11 @@ def main(today_date: str | None = None, short_run: bool = False):
 
     nhsn_model = SARIXModel(nhsn_model_config)
     nhsn_model.run(run_config)
+    # NSSP has no data for Puerto Rico, and Iowa has stopped reporting (all NA since 2026-07-04), which leaves a
+    # trailing gap that SARIX can't fit through
+    nssp_run_config = dataclasses.replace(run_config, states=[s for s in _STATES if s not in ("19", "72")])
     nssp_model = SARIXModel(nssp_model_config)
-    nssp_model.run(run_config)
+    nssp_model.run(nssp_run_config)
 
     subprocess.run(["Rscript", "1_ar2_concat.R", str(reference_date)])
     subprocess.run(["Rscript", "2_plot.R", str(reference_date)])
