@@ -21,10 +21,6 @@ This should result in a model output file and a pdf with a plot under `metrocast
 ```bash
 Rscript -e "renv::install(c('lubridate', 'readr', 'dplyr'))"
 Rscript -e "renv::install('arrow')"
-Rscript -e "renv::install('reichlab/zoltr')"
 Rscript -e "renv::install('hubverse-org/hubData@*release')"
 Rscript -e "renv::install('hubverse-org/hubVis@*release')"
-Rscript -e "renv::install('hubverse-org/hubEnsembles@*release')"
-Rscript -e "renv::install('reichlab/covidData')"
-Rscript -e "renv::install('reichlab/idforecastutils')"  # NB: installs dev versions of above
 ```
