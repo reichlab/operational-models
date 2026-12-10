@@ -4,7 +4,6 @@
 
 library(hubData)
 library(hubVis)
-library(fs)
 library(readr)
 library(lubridate)
 
