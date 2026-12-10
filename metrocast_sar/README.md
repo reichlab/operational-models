@@ -22,5 +22,5 @@ This should result in a model output file and a pdf with a plot under `metrocast
 Rscript -e "renv::install(c('lubridate', 'readr', 'dplyr'))"
 Rscript -e "renv::install('arrow')"
 Rscript -e "renv::install('hubverse-org/hubData@*release')"
-Rscript -e "renv::install('hubverse-org/hubVis@*release')"
+Rscript -e "renv::install('hubverse-org/hubVis')" # NOTE: this should be changed when sample support is released
 ```

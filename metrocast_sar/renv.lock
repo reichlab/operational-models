@@ -1854,7 +1854,7 @@
     },
     "hubVis": {
       "Package": "hubVis",
-      "Version": "0.1.3",
+      "Version": "0.1.3.9000",
       "Source": "GitHub",
       "Title": "Plotting methods for hub models output",
       "Authors@R": "c( person(\"Lucie\", \"Contamin\", , \"contamin@pitt.edu\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0001-5797-1279\")), person(\"Harry\", \"Hochheiser\", role = \"ctb\"), person(\"Zhian\", \"Kamvar\", role = \"ctb\"), person(\"Anna\", \"Krystalli\", role = \"ctb\"), person(\"Nicholas G.\", \"Reich\", role = \"ctb\"), person(family = \"Consortium of Infectious Disease Modeling Hubs\",  role = c(\"cph\")))",
@@ -1878,23 +1878,28 @@
         "hubData",
         "hubExamples (>= 0.0.0.9001)",
         "rmarkdown",
+        "stringr",
         "testthat (>= 3.0.0)",
         "vdiffr"
       ],
       "Roxygen": "list(markdown = TRUE)",
-      "RoxygenNote": "7.3.2",
+      "RoxygenNote": "7.3.3",
       "URL": "https://github.com/hubverse-org/hubVis, https://hubverse-org.github.io/hubVis/",
       "BugReports": "https://github.com/hubverse-org/hubVis/issues",
       "Config/testthat/edition": "3",
       "Config/Needs/website": "hubverse-org/hubStyle",
+      "Depends": [
+        "R (>= 3.5)"
+      ],
+      "LazyData": "true",
       "Author": "Lucie Contamin [aut, cre] (<https://orcid.org/0000-0001-5797-1279>), Harry Hochheiser [ctb], Zhian Kamvar [ctb], Anna Krystalli [ctb], Nicholas G. Reich [ctb], Consortium of Infectious Disease Modeling Hubs [cph]",
       "Maintainer": "Lucie Contamin <contamin@pitt.edu>",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "hubverse-org",
       "RemoteRepo": "hubVis",
-      "RemoteRef": "0.1.3",
-      "RemoteSha": "e79b0ac1dded662796c6162598d356529faf4bc8",
+      "RemoteRef": "main",
+      "RemoteSha": "d25e75919c99e9c8c844c932751bff999434ae93",
       "Remotes": "hubverse-org/hubUtils, hubverse-org/hubData, hubverse-org/hubExamples"
     },
     "ini": {
