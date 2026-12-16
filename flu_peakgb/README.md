@@ -16,7 +16,7 @@ python -m pip install -r requirements.txt
 python main.py --today_date=2026-12-09 --short_run
 ```
 
-This should result in a model output file and a pdf with a plot under `flu_peakgb/output`. `--short_run` uses 3 bags and 20 revision draws instead of 25 and 200; leave it out for a real forecast.
+This should result in a model output file and two pdfs with plots (log and linear y axes) under `flu_peakgb/output`. `--short_run` uses 3 bags and 20 revision draws instead of 25 and 200; leave it out for a real forecast.
 
 On macOS, LightGBM needs libomp (`brew install libomp`).
 

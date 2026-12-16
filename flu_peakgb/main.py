@@ -3,7 +3,7 @@ UMass-peakGB: gradient-boosted direct forecasts of the FluSight seasonal targets
 "peak inc flu hosp" (quantiles).
 
 Run from this directory: the forecast is written to output/model-output/UMass-peakGB/ and 1_plot.R then writes
-output/plots/<reference_date>-UMass-peakGB.pdf.
+output/plots/<reference_date>-UMass-peakGB.pdf (log y axis) and <reference_date>-UMass-peakGB-linear.pdf.
 """
 
 import datetime
@@ -78,7 +78,8 @@ def main(today_date: str | None = None, short_run: bool = False):
     run_config = build_run_config(reference_date, Path("output/model-output"))
     PeakGBQRModel(model_config).run(run_config)
 
-    subprocess.run(["Rscript", "1_plot.R", str(reference_date)])
+    subprocess.run(["Rscript", "1_plot.R", str(reference_date)])  # log y axis
+    subprocess.run(["Rscript", "1_plot.R", str(reference_date), "linear"])
 
 
 if __name__ == "__main__":
