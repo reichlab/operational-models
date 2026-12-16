@@ -102,7 +102,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install pip-tools
 ```
 
-Then run from the following command from the repo root after editing `requirements.in` or to refresh pinned versions, where `<app>` is one of covid_ar6_pooled, covid_gbqr, flu_ar2, flu_flusion, or flu_trends_ensemble:
+Then run from the following command from the repo root after editing `requirements.in` or to refresh pinned versions, where `<app>` is one of covid_ar6_pooled, covid_gbqr, flu_ar2, flu_flusion, flu_peakgb, or flu_trends_ensemble:
 
 ```bash
 .venv/bin/pip-compile <app>/requirements.in --output-file <app>/requirements.txt
@@ -111,7 +111,7 @@ Then run from the following command from the repo root after editing `requiremen
 To regenerate all apps at once:
 
 ```bash
-for app in covid_ar6_pooled covid_gbqr flu_ar2 flu_flusion flu_trends_ensemble; do
+for app in covid_ar6_pooled covid_gbqr flu_ar2 flu_flusion flu_peakgb flu_trends_ensemble; do
   .venv/bin/pip-compile "$app/requirements.in" --output-file "$app/requirements.txt"
 done
 ```
