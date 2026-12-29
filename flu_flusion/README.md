@@ -35,7 +35,7 @@ python -m pip install -r requirements.txt
 python main.py --today_date=2026-12-19 --short_run
 ```
 
-This should result in a model output file and two PDFs of plots under `flu_flusion/output`. The component models' outputs are under `flu_flusion/intermediate-output/model-output`.
+This should result in a model output file and two PDFs of plots under `flu_flusion/output`. The component models' outputs are under `flu_flusion/intermediate-output/model-output`. These can be ignored for now; at some point, we would like to commit those to a different repository.
 
 # requirements.txt and renv.lock details
 
