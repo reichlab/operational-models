@@ -74,6 +74,14 @@ else
   slack_message "${MODEL_NAME}: no locations dropped"
 fi
 
+# also post, one message each: idmodels' SARIX draw-cap and NaN/inf draw warnings (the `warnings.warn` texts starting
+# "Capped SARIX" and "<n> of <m> SARIX posterior predictive draws" in idmodels/sarix.py), and any line main.py prints
+# that starts with "SLACK WARNING:"
+grep -oE "UserWarning: (Capped SARIX|[0-9]+ of [0-9]+ SARIX posterior predictive draws).*|^SLACK WARNING: .*" ${OUT_FILE} |
+  while IFS= read -r WARNING_LINE; do
+    slack_message "${MODEL_NAME}: ${WARNING_LINE}"
+  done
+
 MODEL_OUTPUT_FILES=($(find "${APP_DIR}/output/model-output/${MODEL_NAME}" -type f \( -name "*.csv" -o -name "*.parquet" \) )) # creates an array from find output
 NUM_MODEL_OUTPUT_FILES=${#MODEL_OUTPUT_FILES[@]}
 if [ "${NUM_MODEL_OUTPUT_FILES}" -ne 1 ]; then
