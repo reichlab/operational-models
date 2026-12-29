@@ -38,7 +38,7 @@ fsspec==2026.2.0
     # via s3fs
 iddata @ git+https://github.com/reichlab/iddata@6f5553008b4cabdaeb231ccf632c35e6d0ebab4b
     # via idmodels
-idmodels @ git+https://github.com/reichlab/idmodels@3c719070c4f4cf8812e0fa82b6a68b0d2e314f39
+idmodels @ git+https://github.com/reichlab/idmodels@e1c0b30bf5af8cfba2187a7595e35a445b474edc
     # via -r flu_flusion/requirements.in
 idna==3.11
     # via yarl

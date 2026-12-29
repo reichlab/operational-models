@@ -20,8 +20,8 @@ UMass-flusion forecasts two FluSight targets:
 
 These models were developed and validated in reichlab/forecast-sandbox-2025-2026 (`src/gbqr_3src_spatial_ar6xm1`).
 
-The AR model needs reichlab/idmodels PR 49, which pins reichlab/sarix PR 19. Neither is merged yet. `requirements.in`
-pins the PR's head commit; update it to the merge commit when they are merged.
+The AR model needs reichlab/idmodels PR 49, which `requirements.in` pins by its merge commit. That commit pins sarix
+to the head of reichlab/sarix PR 19, which is not merged yet; update the idmodels pin once idmodels pins a merged sarix.
 
 # To run locally without Docker
 
