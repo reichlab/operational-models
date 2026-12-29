@@ -25,10 +25,10 @@ to the head of reichlab/sarix PR 19, which is not merged yet; update the idmodel
 
 # To run locally without Docker
 
-To test this out locally, run the following with `flu_flusion` as your working directory.
+To test this out locally, run the following with `flu_flusion` as your working directory. This uses [uv](https://docs.astral.sh/uv/) to create a Python 3.12 virtual environment.
 
 ```bash
-python -m venv .venv
+uv venv --python 3.12 --seed .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 
