@@ -1,3 +1,4 @@
 *.DS_Store
+.envrc
 *.venv
 /flu_ar2/output/
