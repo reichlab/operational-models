@@ -1,5 +1,28 @@
 # Flusion model for influenza
 
+UMass-flusion forecasts two FluSight targets:
+
+- `wk inc flu hosp`: an equally weighted quantile average of GBQR and an AR model.
+  - GBQR is `gbqr_3src_spatial` (NHSN with FluSurv-NET and ILINet, plus directional wave features: distance-weighted
+    averages of neighboring states' incidence within 1500 km, by compass direction) for states. Its wave features are
+    state-level only, so the US uses `gbqr_3src`, the same model without them.
+  - The AR model is `AR6_fP_tP_cal_xm1_slsp_shared`: AR(6) with Fourier seasonality, holiday effects for the week
+    before Christmas week and the Christmas and New Year's weeks, and an innovation sd that depends on the previous
+    week's level. Draws above 5 times a location's largest value in the fit window are capped. In the name, `fP` and
+    `tP` mean the Fourier terms and AR coefficients are pooled across locations, `cal_xm1` is the holiday set (`xm1`:
+    the week before Christmas week), and `slsp_shared` means the sd depends on the level through a softplus link, with
+    that dependence shared across locations.
+- `wk inc flu prop ed visits`: `gbqr_4src_nssp` alone. If it fails (for example, because NSSP's newest week is
+  missing), the submission has hospitalizations only.
+
+`run.sh` posts these warnings to Slack: capped or dropped AR draws, divergent transitions in the AR fit, and a
+`gbqr_4src_nssp` failure. `main.py` prints the last two as lines starting with `SLACK WARNING:`, which `run.sh` posts.
+
+These models were developed and validated in reichlab/forecast-sandbox-2025-2026 (`src/gbqr_3src_spatial_ar6xm1`).
+
+The AR model needs reichlab/idmodels PR 49, which pins reichlab/sarix PR 19. Neither is merged yet. `requirements.in`
+pins the PR's head commit; update it to the merge commit when they are merged.
+
 # To run locally without Docker
 
 To test this out locally, run the following with `flu_flusion` as your working directory.
@@ -9,10 +32,10 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 
-python main.py --today_date=2024-01-06 --short_run
+python main.py --today_date=2026-12-19 --short_run
 ```
 
-This should result in a model output file and a pdf with a plot under `flu_flusion/output`. There will also be some other artifacts under `flu_flusion/intermediate-output/output` that we can ignore for now; at some point, we would like to commit those to a different repository.
+This should result in a model output file and two PDFs of plots under `flu_flusion/output`. The component models' outputs are under `flu_flusion/intermediate-output/model-output`.
 
 # requirements.txt and renv.lock details
 

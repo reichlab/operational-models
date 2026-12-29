@@ -1,2 +1,4 @@
 click
-idmodels @ git+https://github.com/reichlab/idmodels@340dc32212e39c07d8b6238edbcfafeb658b6501
+# reichlab/idmodels PR 49 (sigma-level), which pins reichlab/sarix PR 19; neither is merged yet. Update to the merge
+# commit when they are
+idmodels @ git+https://github.com/reichlab/idmodels@3c719070c4f4cf8812e0fa82b6a68b0d2e314f39

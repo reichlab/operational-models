@@ -24,10 +24,6 @@ botocore==1.42.49
     # via aiobotocore
 click==8.3.1
     # via -r flu_flusion/requirements.in
-colorama==0.4.6
-    # via
-    #   click
-    #   tqdm
 contourpy==1.3.3
     # via matplotlib
 cycler==0.12.1
@@ -42,7 +38,7 @@ fsspec==2026.2.0
     # via s3fs
 iddata @ git+https://github.com/reichlab/iddata@6f5553008b4cabdaeb231ccf632c35e6d0ebab4b
     # via idmodels
-idmodels @ git+https://github.com/reichlab/idmodels@340dc32212e39c07d8b6238edbcfafeb658b6501
+idmodels @ git+https://github.com/reichlab/idmodels@3c719070c4f4cf8812e0fa82b6a68b0d2e314f39
     # via -r flu_flusion/requirements.in
 idna==3.11
     # via yarl
@@ -138,7 +134,7 @@ s3fs==2026.2.0
     # via
     #   iddata
     #   idmodels
-sarix @ git+https://github.com/reichlab/sarix@35eea2379a9790e0457b1aed41d13509e5d5056f
+sarix @ git+https://github.com/reichlab/sarix@13cd0a9de4a402401f24573629989ae647436219
     # via idmodels
 scikit-learn==1.8.0
     # via idmodels
