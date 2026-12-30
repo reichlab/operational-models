@@ -44,10 +44,7 @@ This should result in a model output file and two PDFs of plots under `flu_flusi
 ```bash
 Rscript -e "renv::install(c('dplyr'))"
 Rscript -e "renv::install('arrow')"
-Rscript -e "renv::install('reichlab/zoltr')"
 Rscript -e "renv::install('hubverse-org/hubData@*release')"
 Rscript -e "renv::install('hubverse-org/hubVis@*release')"
 Rscript -e "renv::install('hubverse-org/hubEnsembles@*release')"
-Rscript -e "renv::install('reichlab/covidData')"
-Rscript -e "renv::install('reichlab/idforecastutils')"  # NB: installs dev versions of above
 ```
